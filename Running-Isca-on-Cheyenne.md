@@ -79,14 +79,23 @@ A note about copy-pasting from this document to the terminal: if there are quote
 14. Paste this: 
 
 > `# directory of the Isca source code`
+
 > `setenv GFDL_BASE /glade/work/mlague/ISCA/Isca`
+
 > `# "environment" configuration for emps-gv4`
+
 > `setenv GFDL_ENV cheyenne`
+
 > `# temporary working directory used in running the model`
+
 > `setenv GFDL_WORK /gpfs/fs1/scratch/mlague/Isca/rundir`
+
 > `# directory for storing model output`
+
 > `setenv GFDL_DATA /gpfs/fs1/scratch/mlague/Isca/output`
+
 > `setenv GFDL_SOC /ggpfs/fs1/scratch/mlague/Isca/`
+
 
 
 15. At this point you need to either “source” your .bashrc or ./tcshrc file 
@@ -99,7 +108,9 @@ A note about copy-pasting from this document to the terminal: if there are quote
 16. You should also create the directories that we are pointing to in the .basrch or .tcshrc file, i.e.
 
 > `mkdir  /gpfs/fs1/scratch/$user/Isca`
+
 > `mkdir  /gpfs/fs1/scratch/$user/Isca/rundir`
+
 > `mkdir  /gpfs/fs1/scratch/$user/Isca/output`
 
 > (these directories might have been made automatically but I don’t think they were, and I don’t remember at this point. If they already exist it won’t let you create them.) 
@@ -108,6 +119,7 @@ A note about copy-pasting from this document to the terminal: if there are quote
 17. At this point, you should be able to run the model. Normally running on Cheyenne you would submit the model to run in the queue with a fancy script that handles resubmitting, number of nodes it should run on, etc. Making those submission scripts is … not something I am good at, and Isca runs so fast that I have thus far avoided bothering to do this by using the “qcmd” command that CISL provides as a quick and dirty way to chuck something in the queue that you don’t want running on a login node. To make sure the model is working, you can START the run on the login node, but don’t run it for long here. For example, to run the “realistic” example, do the following:
 
 > `cd /glade/work/$user/ISCA/Isca/exp/test_cases/realistic_continents`
+
 > `conda activate isca_env_cisl `
 
 > (if you logged off then back on, you need to relaunch the isca conda environment) 
@@ -132,7 +144,9 @@ A note about copy-pasting from this document to the terminal: if there are quote
 > A bunch of “garbage” (stuff you shouldn’t worry about) is going to print as the model actually compiles the fortran code. Things get interesting when the  compiling is done and it actually starts to run. You’ll see this as output along the lines of: 
 
 > `2023-02-16 15:47:57,320 - isca - DEBUG - Integration completed through    1 Jan  2   0: 0: 0`
+
 > `2023-02-16 15:48:03,562 - isca - DEBUG - Integration completed through    1 Jan  3   0: 0: 0`
+
 > `2023-02-16 15:48:09,814 - isca - DEBUG - Integration completed through    1 Jan  4   0: 0: 0`
 
 
@@ -182,10 +196,15 @@ A note about copy-pasting from this document to the terminal: if there are quote
 24. At the end of the file is the following, which tells it how many months you want the model to run. If you kill a run, it’ll pick up at its last restart file until it has completed this many months (in this case, 121)
 
 > `#Lets do a run!`
+
 > `if __name__=="__main__":`
+
 > `exp.run(1, use_restart=False, num_cores=NCORES)`
+
 > `for i in range(2,121):`
+
 > `exp.run(i, num_cores=NCORES)`
+
 
 > If you want to change the length of the run, change the “121” in the above. 121 = 10 years x 12 months / year (plus 1, because python indexing = it will stop when it gets to 121, not after it has completed 121). 
 
